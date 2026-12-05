@@ -71,8 +71,9 @@ def main():
             urls.append((url_for(lang, rel), old.get(url_for(lang, rel), TODAY)))
     # Counts verified 2026-12-05: EN has 5 pages the other languages lack
     # (4 EN-only Insights articles + privacy-policy.html at root).
-    assert counts == {'en': 77, 'zh': 72, 'es': 72, 'pt': 72, 'it': 72, 'ru': 72, 'ar': 72, 'fr': 72, 'id': 72, 'ja': 72, 'de': 72, 'th': 72}, f'Unexpected sitemap counts: {counts}'
-    assert len(urls) == len({u for u, _ in urls}) == 869
+    # After the how-to-find article went 12-language, others are 73.
+    assert counts == {'en': 77, 'zh': 73, 'es': 73, 'pt': 73, 'it': 73, 'ru': 73, 'ar': 73, 'fr': 73, 'id': 73, 'ja': 73, 'de': 73, 'th': 73}, f'Unexpected sitemap counts: {counts}'
+    assert len(urls) == len({u for u, _ in urls}) == 880
     assert not any('/404' in u for u, _ in urls)
     assert not any('/RP-' in u and u.rsplit('/', 1)[-1][:-5] in VARIANTS for u, _ in urls)
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
