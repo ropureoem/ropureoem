@@ -7,8 +7,9 @@ function sendQuote(e){
  }
  function openMail(){
    const lines=['Name: '+d.get('name'),'Company: '+(d.get('company')||''),'Email: '+d.get('email'),'WhatsApp: '+(d.get('whatsapp')||''),'Target market: '+d.get('market'),'Model of interest: '+d.get('model'),'','Message:',String(d.get('message')||'')];
-   window.location.href='mailto:info@ropureoem.com?subject='+encodeURIComponent('Quote request — '+d.get('model')+' — '+d.get('market'))+'&body='+encodeURIComponent(lines.join('\n'));
-  showStatus(document.documentElement.lang==='zh'?'您的邮件应用将打开并填好需求。请在邮件应用中点击发送至 info@ropureoem.com。':'Your email app will open with your request. Press Send there to email info@ropureoem.com.');
+   const address=document.querySelector('[data-cms="contact.email"]')?.href||'mailto:info@ropureoem.com';
+   window.location.href=address+'?subject='+encodeURIComponent('Quote request — '+d.get('model')+' — '+d.get('market'))+'&body='+encodeURIComponent(lines.join('\n'));
+  showStatus(document.documentElement.lang==='zh'?'您的邮件应用将打开并填好需求。请在邮件应用中点击发送。':'Your email app will open with your request. Press Send there to complete your request.');
  }
  fetch('https://website-admin.ropureoem.workers.dev/api/inquiry',{
   method:'POST',
@@ -28,7 +29,7 @@ function sendQuote(e){
 (function(){
  document.querySelectorAll('[data-language]').forEach(a=>{const u=new URL(a.href,location.href);u.search=location.search;u.hash=location.hash;a.href=u.href;a.addEventListener('click',()=>{const target=new URL(a.href,location.href);target.search=location.search;target.hash=location.hash;a.href=target.href;});});
  const params=new URLSearchParams(location.search);const model=params.get('model');const select=document.querySelector('select[name=model]');if(model&&select)select.value=model;
- const nav=document.querySelector('.nav-menu');const media=matchMedia('(min-width:1100px)');
+ const nav=document.querySelector('.nav-menu');if(!nav)return;const media=matchMedia('(min-width:1100px)');
  function closeMenu(){nav.open=false;nav.querySelectorAll('.products-menu[open]').forEach(d=>d.open=false);}
  function navState(){if(media.matches)nav.open=true;else closeMenu();}
  navState();media.addEventListener('change',navState);
@@ -189,4 +190,65 @@ function sendQuote(e){
  script.src=src;
  script.defer=true;
  document.head.appendChild(script);
+})();
+
+// Published overrides are optional. Keep the static site usable offline.
+(function renderCMS(){
+  const site = 'ropure';
+  async function read(type,slug){
+    const query = new URLSearchParams({site,type,slug});
+    const response = await fetch('https://website-admin.ropureoem.workers.dev/api/content?'+query,{credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!response.ok) throw Error('Content unavailable');
+    return (await response.json())[0];
+  }
+  function seo(item){
+    if(item.seo_title) document.title=item.seo_title;
+    const meta=document.querySelector('meta[name="description"]');
+    if(meta && item.seo_desc) meta.content=item.seo_desc;
+  }
+  const article=document.querySelector('[data-cms-article]');
+  if(article){
+    const title=article.querySelector('h1');
+    const slug=new URLSearchParams(location.search).get('slug');
+    if(!slug){title.textContent='Article not found';return;}
+    read('article',slug).then(item=>{
+      if(!item){title.textContent='Article not found';return;}
+      document.title=title.textContent=item.title;
+      seo(item);
+      article.querySelector('[data-body]').textContent=item.body;
+    }).catch(()=>{title.textContent='Unable to load this article. Please try again.';});
+  }
+  if(document.querySelector('[data-cms]')) read('page','site').then(item=>{
+    if(!item)return;
+    const fields={'home.hero_title':item.hero_title,'home.hero_subtitle':item.hero_subtitle,
+      'contact.email':item.email,'contact.phone':item.phone,'seo.title':item.seo_title,'seo.desc':item.seo_desc};
+    document.querySelectorAll('[data-cms]').forEach(el=>{
+      const key=el.dataset.cms,value=fields[key];
+      if(!value)return;
+      if(el.tagName==='META'){el.content=value;return;}
+      if(el.tagName==='A'){
+        const email=key==='contact.email';
+        el.href=email?'mailto:'+value:'https://wa.me/'+value.replace(/\D/g,'');
+        if(el.hasAttribute('data-link-only'))return;
+        el.textContent=el.textContent.replace(email?/[^\s:]+@[^\s]+/:/\+[\d -]+/,()=>value);
+      }else el.textContent=value;
+    });
+    if(item.phone) document.querySelectorAll('.wa-float').forEach(a=>a.href='https://wa.me/'+item.phone.replace(/\D/g,''));
+    const form=document.querySelector('form[action^="mailto:"]');
+    if(item.email && form)form.action='mailto:'+item.email;
+  }).catch(()=>{});
+  document.querySelectorAll('[data-cms-product]').forEach(card=>{
+    read('product',card.dataset.cmsProduct).then(item=>{
+      if(!item)return;
+      const fields={name:item.title,specs:item.specs,image:item.image_url,desc:item.body};
+      card.querySelectorAll('[data-cms-field]').forEach(el=>{
+        const key=el.dataset.cmsField,value=fields[key];
+        if(!value)return;
+        if(key==='image'){
+          if(/^https?:\/\//i.test(value)){el.src=value;el.alt=item.title;}
+        }else el.textContent=value;
+      });
+      if(card.tagName==='MAIN')seo(item);
+    }).catch(()=>{});
+  });
 })();
