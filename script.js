@@ -1,9 +1,29 @@
 'use strict';
 function sendQuote(e){
  e.preventDefault();const f=document.getElementById('quote-form');const d=new FormData(f);
- const lines=['Name: '+d.get('name'),'Company: '+(d.get('company')||''),'Email: '+d.get('email'),'WhatsApp: '+(d.get('whatsapp')||''),'Target market: '+d.get('market'),'Model of interest: '+d.get('model'),'','Message:',String(d.get('message')||'')];
- window.location.href='mailto:info@ropureoem.com?subject='+encodeURIComponent('Quote request — '+d.get('model')+' — '+d.get('market'))+'&body='+encodeURIComponent(lines.join('\n'));
- let status=document.getElementById('quote-status');if(!status){status=document.createElement('p');status.id='quote-status';status.setAttribute('role','status');f.append(status);}status.textContent=document.documentElement.lang==='zh'?'您的邮件应用将打开并填好需求。请在邮件应用中点击发送至 info@ropureoem.com。':'Your email app will open with your request. Press Send there to email info@ropureoem.com.';return false;
+ function showStatus(text){
+  let status=document.getElementById('quote-status');if(!status){status=document.createElement('p');status.id='quote-status';status.setAttribute('role','status');f.append(status);}
+  status.textContent=text;
+ }
+ function openMail(){
+   const lines=['Name: '+d.get('name'),'Company: '+(d.get('company')||''),'Email: '+d.get('email'),'WhatsApp: '+(d.get('whatsapp')||''),'Target market: '+d.get('market'),'Model of interest: '+d.get('model'),'','Message:',String(d.get('message')||'')];
+   window.location.href='mailto:info@ropureoem.com?subject='+encodeURIComponent('Quote request — '+d.get('model')+' — '+d.get('market'))+'&body='+encodeURIComponent(lines.join('\n'));
+  showStatus(document.documentElement.lang==='zh'?'您的邮件应用将打开并填好需求。请在邮件应用中点击发送至 info@ropureoem.com。':'Your email app will open with your request. Press Send there to email info@ropureoem.com.');
+ }
+ fetch('https://website-admin.ropureoem.workers.dev/api/inquiry',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({
+   site:'ropure',name:d.get('name'),company:d.get('company')||'',email:d.get('email'),
+   whatsapp:d.get('whatsapp')||'',country:d.get('market'),
+   message:'Model of interest: '+d.get('model')+'\n\n'+(d.get('message')||''),website:''
+  })
+ }).then(response=>{
+  if(!response.ok)return openMail();
+  showStatus(document.documentElement.lang==='zh'?'已收到您的询盘，我们会尽快回复。':'Thank you — your inquiry has been received. We will reply soon.');
+  f.reset();
+ },openMail);
+ return false;
 }
 (function(){
  document.querySelectorAll('[data-language]').forEach(a=>{const u=new URL(a.href,location.href);u.search=location.search;u.hash=location.hash;a.href=u.href;a.addEventListener('click',()=>{const target=new URL(a.href,location.href);target.search=location.search;target.hash=location.hash;a.href=target.href;});});
@@ -160,4 +180,13 @@ function sendQuote(e){
   });
   mq.addEventListener('change',apply);
   apply();
+})();
+
+(function(){
+ const src='https://website-admin.ropureoem.workers.dev/beacon.js';
+ if(document.querySelector('script[src="'+src+'"]'))return;
+ const script=document.createElement('script');
+ script.src=src;
+ script.defer=true;
+ document.head.appendChild(script);
 })();
