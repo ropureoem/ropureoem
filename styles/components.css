@@ -175,8 +175,8 @@ main:has(>section.studio-hero) .cert-grid>div,main:has(>section.studio-hero) .tr
 :root{
   --font-display:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --shadow-card:0 1px 2px rgba(0,52,61,.05),0 10px 28px rgba(0,52,61,.07);
-  --shadow-lift:0 4px 8px rgba(0,52,61,.06),0 20px 44px rgba(0,52,61,.13);
+  --shadow-card:0 1px 2px rgba(6,32,63,.05),0 10px 28px rgba(6,32,63,.07);
+  --shadow-lift:0 4px 8px rgba(6,32,63,.06),0 20px 44px rgba(6,32,63,.13);
 }
 
 body{font-family:var(--font-body)}
@@ -187,30 +187,30 @@ h3{font-size:1.375rem;line-height:1.3;letter-spacing:-.01em;font-weight:700}
 .lede{font-size:1.125rem;line-height:1.65}
 
 /* ---- 框架 · buttons ---- */
-.btn{background:linear-gradient(180deg,#A2DDF2,#7CCDEB);border:1px solid #6ABFDE;box-shadow:0 6px 16px rgba(0,52,61,.16),inset 0 1px 0 rgba(255,255,255,.55)}
-.btn:hover{background:linear-gradient(180deg,#C2F1F3,#9BE8EA);box-shadow:0 10px 24px rgba(0,52,61,.22),inset 0 1px 0 rgba(255,255,255,.6);transform:translateY(-1px)}
-.btn-ghost{background:#fff;box-shadow:0 2px 8px rgba(0,52,61,.08)}
+.btn{background:linear-gradient(180deg,#A2DDF2,#7CCDEB);border:1px solid #6ABFDE;box-shadow:0 6px 16px rgba(6,32,63,.16),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn:hover{background:linear-gradient(180deg,#C2F1F3,#9BE8EA);box-shadow:0 10px 24px rgba(6,32,63,.22),inset 0 1px 0 rgba(255,255,255,.6);transform:translateY(-1px)}
+.btn-ghost{background:#fff;box-shadow:0 2px 8px rgba(6,32,63,.08)}
 
 /* ---- 框架 · header ---- */
-.site-header{border-top:1px solid var(--brand-ice-cyan);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.site-header{border-top:1px solid rgba(140,226,228,.55);box-shadow:0 10px 30px rgba(0,0,0,.22)}
 .nav-menu nav>a{padding:10px 14px;border-radius:8px}
 .nav-menu nav>a:hover{background:rgba(140,226,228,.14);text-decoration:none}
 .products-menu>summary{border-radius:8px;padding:10px 14px}
 .products-menu>summary:hover{background:rgba(140,226,228,.14)}
 
 /* ---- 框架 · footer ---- */
-.site-footer{border-top:4px solid var(--brand-coral);border-image:linear-gradient(90deg,var(--brand-ice-cyan) 0%,var(--brand-coral) 50%,var(--brand-ice-cyan) 100%) 1}
+.site-footer{border-top:2px solid transparent;border-image:linear-gradient(90deg,rgba(140,226,228,0) 0%,var(--brand-ice-cyan) 25%,#3d7ab8 50%,var(--brand-ice-cyan) 75%,rgba(140,226,228,0) 100%) 1}
 .footer-in{padding:48px 20px 40px}
 .footer-in h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ice-cyan);margin:0 0 16px}
 
 /* ---- 框架 · cards ---- */
 .card{border-radius:16px;box-shadow:var(--shadow-card);transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease}
-.card:hover{box-shadow:var(--shadow-lift);border-color:rgba(0,52,61,.35);transform:translateY(-3px)}
+.card:hover{box-shadow:var(--shadow-lift);border-color:rgba(6,32,63,.35);transform:translateY(-3px)}
 .card-img{background:linear-gradient(180deg,#fff,#F1F8F9);border:1px solid rgba(212,229,231,.7)}
 .cat-card{border-radius:16px;box-shadow:var(--shadow-card);transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease}
-.cat-card:hover{box-shadow:var(--shadow-lift);border-color:rgba(0,52,61,.35);transform:translateY(-3px)}
+.cat-card:hover{box-shadow:var(--shadow-lift);border-color:rgba(6,32,63,.35);transform:translateY(-3px)}
 .guide-card{box-shadow:var(--shadow-card);transition:box-shadow .2s ease,border-color .2s ease}
-.guide-card:hover{box-shadow:var(--shadow-lift);border-color:rgba(0,52,61,.35)}
+.guide-card:hover{box-shadow:var(--shadow-lift);border-color:rgba(6,32,63,.35)}
 
 /* ---- 规整度 · section rhythm + headings ---- */
 .section-heading{margin-bottom:28px}
@@ -229,7 +229,7 @@ main:has(>section.studio-hero) .studio-hero{
   border:1px solid rgba(140,226,228,.28);
   border-radius:24px;
   padding:64px 56px;
-  box-shadow:0 24px 60px rgba(0,52,61,.28);
+  box-shadow:0 24px 60px rgba(6,32,63,.28);
   gap:48px;
 }
 main:has(>section.studio-hero) .studio-hero h1{color:#fff;font-size:2.25rem;line-height:1.15}
@@ -247,7 +247,7 @@ main:has(>section.studio-hero) .studio-hero .btn-ghost:hover{background:var(--br
 
 /* ---- 框架 · scenario cards ---- */
 .hp-grid-4 .hp-card{border-radius:16px;box-shadow:var(--shadow-card);transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease}
-.hp-grid-4 .hp-card:hover{box-shadow:var(--shadow-lift);transform:translateY(-3px);border-color:rgba(0,52,61,.35)}
+.hp-grid-4 .hp-card:hover{box-shadow:var(--shadow-lift);transform:translateY(-3px);border-color:rgba(6,32,63,.35)}
 .hp-grid-4 .hp-card>img{background:linear-gradient(180deg,#fff,#F1F8F9)}
 
 /* ---- 渐变 · certification becomes a dark panel ---- */
@@ -256,7 +256,7 @@ main:has(>section.studio-hero) .studio-hero .btn-ghost:hover{background:var(--br
     radial-gradient(700px 260px at 85% 0%,rgba(140,226,228,.20),transparent 60%),
     linear-gradient(135deg,#06203f 0%,#0a2f5c 60%,#0e3a6e 100%);
   border:1px solid rgba(140,226,228,.28);
-  box-shadow:0 24px 60px rgba(0,52,61,.22);
+  box-shadow:0 24px 60px rgba(6,32,63,.22);
 }
 .cert-box h2{color:#fff}
 .cert-box .eyebrow{color:var(--brand-ice-cyan)}
@@ -272,17 +272,17 @@ main .hp-cta{
     linear-gradient(135deg,#06203f 0%,#0a2f5c 60%,#0e3a6e 100%);
   border:1px solid rgba(140,226,228,.28);
   border-radius:24px;
-  box-shadow:0 24px 60px rgba(0,52,61,.25);
+  box-shadow:0 24px 60px rgba(6,32,63,.25);
 }
 
 /* ---- 框架 · poster banners + factory media ---- */
-.poster-banner{border-radius:20px;box-shadow:0 18px 44px rgba(0,52,61,.18)}
+.poster-banner{border-radius:20px;box-shadow:0 18px 44px rgba(6,32,63,.18)}
 main:has(>section.studio-hero) .poster-banner{margin-bottom:0}
-.hp-media img,.hp-media video{box-shadow:0 10px 28px rgba(0,52,61,.12)}
+.hp-media img,.hp-media video{box-shadow:0 10px 28px rgba(6,32,63,.12)}
 
 /* ---- 框架 · five-step loop ---- */
 .home-process .steps-loop{margin:72px auto 64px}
-.loop-disc{box-shadow:0 8px 20px rgba(0,52,61,.12)}
+.loop-disc{box-shadow:0 8px 20px rgba(6,32,63,.12)}
 .loop-node.hot .loop-disc{background:linear-gradient(180deg,#FFF5F4,#FFE9E6)}
 
 /* ---- 框架 · forms + spec tables ---- */
@@ -517,7 +517,7 @@ main .hp-cta .cta-dot{color:#8fb9bd}
   /* hero: AI purifier background (old-site look), dark overlay keeps white text readable */
   main:has(>section.studio-hero) .studio-hero{
     background:
-      linear-gradient(180deg,rgba(0,52,61,.88) 0%,rgba(0,52,61,.60) 45%,rgba(0,52,61,.45) 100%),
+      linear-gradient(180deg,rgba(6,32,63,.88) 0%,rgba(6,32,63,.60) 45%,rgba(6,32,63,.45) 100%),
       url(../assets/hero/hero-ai-purifier-mobile.webp) right bottom/cover no-repeat,
       linear-gradient(135deg,#06203f 0%,#0a2f5c 55%,#0e3a6e 100%);
   }
@@ -588,7 +588,7 @@ main:has(>section.studio-hero) .home-featured .card p{margin-bottom:8px}
 .steps-timeline{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;list-style:none;margin:8px 0 0;padding:0}
 .steps-timeline::before{content:"";position:absolute;left:10%;right:10%;top:42px;height:2px;background:var(--brand-ice-cyan)}
 .steps-timeline li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0;padding:0}
-.step-disc{position:relative;z-index:1;width:84px;height:84px;border:1.5px solid var(--brand-petrol);border-radius:50%;background:var(--brand-white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--brand-petrol);box-shadow:0 8px 20px rgba(0,52,61,.12)}
+.step-disc{position:relative;z-index:1;width:84px;height:84px;border:1.5px solid var(--brand-petrol);border-radius:50%;background:var(--brand-white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--brand-petrol);box-shadow:0 8px 20px rgba(6,32,63,.12)}
 .step-disc svg{width:30px;height:30px}
 .step-num{font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1}
 .step-label{display:block;max-width:170px;margin-top:12px;font-size:15px;font-weight:600;line-height:1.45;color:var(--brand-petrol)}
@@ -647,7 +647,7 @@ main:has(.catalogue-filters) #result-count{font-size:14px;font-weight:700;color:
 /* ================================================================
    2026-11-07: OEM vs ODM — dark vs light cards so the two choices
    read as distinct at a glance (user request). OEM (first card) is
-   dark petrol #00343D with white / ice-cyan text; ODM (second card)
+   dark petrol #06203f with white / ice-cyan text; ODM (second card)
    stays pale blue-grey. Scoped to the two homepages via
    :has(>section.studio-hero); :first-child is OEM and :last-child
    is ODM in both EN and ZH. Specificity beats the inline <style>
@@ -744,7 +744,7 @@ main .hp-card>img{height:360px;padding:16px 12px;object-fit:cover;object-positio
   main:has(>section.studio-hero) .poster-banner-link img{aspect-ratio:2/1;max-height:560px;object-position:100% 50%}
   /* --- RP-C14 banner: caption becomes a left-side text block (desktop),
      filling the empty gradient; machine stays right --- */
-  main:has(>section.studio-hero) .poster-banner-caption{left:0;right:auto;top:0;bottom:0;display:flex;align-items:center;max-width:42%;padding:0 24px 0 48px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0));color:#00343D;font-size:clamp(22px,2vw,30px);font-weight:700}
+  main:has(>section.studio-hero) .poster-banner-caption{left:0;right:auto;top:0;bottom:0;display:flex;align-items:center;max-width:42%;padding:0 24px 0 48px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0));color:#06203f;font-size:clamp(22px,2vw,30px);font-weight:700}
 }
 
 /* Scrolling topbar at all widths (mirrors amyskinoem .topbar pattern:
@@ -906,7 +906,7 @@ main .hp-card>img{height:360px;padding:16px 12px;object-fit:cover;object-positio
   [dir="rtl"] .header-tools>.language-switch{margin-left:0;margin-right:auto}
   /* Mobile hero keeps its AI-purifier photo background; the photo anchor
      mirrors to the left and the diagonal to 225deg. */
-  [dir="rtl"] main:has(>section.studio-hero) .studio-hero{background:linear-gradient(180deg,rgba(0,52,61,.88) 0%,rgba(0,52,61,.60) 45%,rgba(0,52,61,.45) 100%),url(../assets/hero/hero-ai-purifier-mobile.webp) left bottom/cover no-repeat,linear-gradient(225deg,#06203f 0%,#0a2f5c 55%,#0e3a6e 100%)}
+  [dir="rtl"] main:has(>section.studio-hero) .studio-hero{background:linear-gradient(180deg,rgba(6,32,63,.88) 0%,rgba(6,32,63,.60) 45%,rgba(6,32,63,.45) 100%),url(../assets/hero/hero-ai-purifier-mobile.webp) left bottom/cover no-repeat,linear-gradient(225deg,#06203f 0%,#0a2f5c 55%,#0e3a6e 100%)}
 }
 
 /* Pre-existing defect found during the 2026-11-15 Arabic RTL check: every
@@ -950,7 +950,7 @@ main .hp-card>img{height:360px;padding:16px 12px;object-fit:cover;object-positio
 
 /* 2026-12-26: unify site chrome with homepage cover navy (#06203f).
    Cover image/gradient is navy; topbar/header/bottom-nav/footer were
-   petrol teal (#00343D) and clashed. Shared stylesheet, so all
+   petrol teal (#06203f) and clashed. Shared stylesheet, so all
    12 language editions and all pages update together. */
 .topbar,.site-header,.site-footer,.bottom-nav,.help{background-color:#06203f}
 @media(max-width:1099px){.nav-menu nav{background-color:#06203f}}
