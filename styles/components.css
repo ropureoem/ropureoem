@@ -950,3 +950,10 @@ main .hp-card>img{height:360px;padding:16px 12px;object-fit:cover;object-positio
   .header-search button{padding:8px 6px;font-size:13px}
   .header-in>.quote{padding:10px 12px;font-size:13px}
 }
+
+/* 2026-12-26: unify site chrome with homepage cover navy (#06203f).
+   Cover image/gradient is navy; topbar/header/bottom-nav/footer were
+   petrol teal (#00343D) and clashed. Shared stylesheet, so all
+   12 language editions and all pages update together. */
+.topbar,.site-header,.site-footer,.bottom-nav,.help{background-color:#06203f}
+@media(max-width:1099px){.nav-menu nav{background-color:#06203f}}
