@@ -225,7 +225,7 @@ main:has(>section.studio-hero) .studio-hero{
   background:
     radial-gradient(900px 420px at 88% -10%,rgba(140,226,228,.32),transparent 60%),
     radial-gradient(720px 420px at -8% 108%,rgba(255,120,108,.16),transparent 55%),
-    linear-gradient(135deg,#00343D 0%,#00424E 55%,#00515E 100%);
+    linear-gradient(135deg,#06203f 0%,#0a2f5c 55%,#0e3a6e 100%);
   border:1px solid rgba(140,226,228,.28);
   border-radius:24px;
   padding:64px 56px;
@@ -254,7 +254,7 @@ main:has(>section.studio-hero) .studio-hero .btn-ghost:hover{background:var(--br
 .cert-box{
   background:
     radial-gradient(700px 260px at 85% 0%,rgba(140,226,228,.20),transparent 60%),
-    linear-gradient(135deg,#00343D 0%,#00424E 60%,#00515E 100%);
+    linear-gradient(135deg,#06203f 0%,#0a2f5c 60%,#0e3a6e 100%);
   border:1px solid rgba(140,226,228,.28);
   box-shadow:0 24px 60px rgba(0,52,61,.22);
 }
@@ -269,7 +269,7 @@ main:has(>section.studio-hero) .studio-hero .btn-ghost:hover{background:var(--br
 main .hp-cta{
   background:
     radial-gradient(800px 300px at 50% -20%,rgba(140,226,228,.28),transparent 60%),
-    linear-gradient(135deg,#07333B 0%,#00424E 60%,#00515E 100%);
+    linear-gradient(135deg,#06203f 0%,#0a2f5c 60%,#0e3a6e 100%);
   border:1px solid rgba(140,226,228,.28);
   border-radius:24px;
   box-shadow:0 24px 60px rgba(0,52,61,.25);
@@ -386,7 +386,7 @@ main .hp-cta .cta-dot{color:#8fb9bd}
   main:has(>section.studio-hero) .hero-img-main{grid-column:1;grid-row:1/-1;object-position:65% 50%}
   main:has(>section.studio-hero) .hero-img-top{grid-column:2;grid-row:1;object-position:50% 16%}
   main:has(>section.studio-hero) .hero-img-bottom{grid-column:2;grid-row:2;object-position:60% 50%}
-  main:has(>section.studio-hero) .studio-hero .hero-copy{grid-column:1;grid-row:1;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:36px 32px;border-radius:18px;border:1px solid rgba(140,226,228,.28);background:linear-gradient(135deg,#00343D 0%,#00424E 55%,#00515E 100%)}
+  main:has(>section.studio-hero) .studio-hero .hero-copy{grid-column:1;grid-row:1;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:36px 32px;border-radius:18px;border:1px solid rgba(140,226,228,.28);background:linear-gradient(135deg,#06203f 0%,#0a2f5c 55%,#0e3a6e 100%)}
   main:has(>section.studio-hero) .hero-copy .eyebrow{margin-bottom:16px}
   main:has(>section.studio-hero) .hero-copy p:has(>.btn){margin-bottom:8px}
   main:has(>section.studio-hero) .hero-copy .hp-trust{margin-top:16px}
@@ -519,7 +519,7 @@ main .hp-cta .cta-dot{color:#8fb9bd}
     background:
       linear-gradient(180deg,rgba(0,52,61,.88) 0%,rgba(0,52,61,.60) 45%,rgba(0,52,61,.45) 100%),
       url(../assets/hero/hero-ai-purifier-mobile.webp) right bottom/cover no-repeat,
-      linear-gradient(135deg,#00343D 0%,#00424E 55%,#00515E 100%);
+      linear-gradient(135deg,#06203f 0%,#0a2f5c 55%,#0e3a6e 100%);
   }
   /* section gaps: 60px -> 40px */
   main:has(>section.studio-hero)>section+section{margin-top:40px}
@@ -879,9 +879,9 @@ main .hp-card>img{height:360px;padding:16px 12px;object-fit:cover;object-positio
 [dir="rtl"] .video-cover-open{text-align:right}
 /* Dark panels: mirror the 135deg diagonal (→225deg) and the off-centre
    radial glows, at every width. */
-[dir="rtl"] main:has(>section.studio-hero) .studio-hero{background:radial-gradient(900px 420px at 12% -10%,rgba(140,226,228,.32),transparent 60%),radial-gradient(720px 420px at 108% 108%,rgba(255,120,108,.16),transparent 55%),linear-gradient(225deg,#00343D 0%,#00424E 55%,#00515E 100%)}
-[dir="rtl"] .cert-box{background:radial-gradient(700px 260px at 15% 0%,rgba(140,226,228,.20),transparent 60%),linear-gradient(225deg,#00343D 0%,#00424E 60%,#00515E 100%)}
-[dir="rtl"] main .hp-cta{background:radial-gradient(800px 300px at 50% -20%,rgba(140,226,228,.28),transparent 60%),linear-gradient(225deg,#07333B 0%,#00424E 60%,#00515E 100%)}
+[dir="rtl"] main:has(>section.studio-hero) .studio-hero{background:radial-gradient(900px 420px at 12% -10%,rgba(140,226,228,.32),transparent 60%),radial-gradient(720px 420px at 108% 108%,rgba(255,120,108,.16),transparent 55%),linear-gradient(225deg,#06203f 0%,#0a2f5c 55%,#0e3a6e 100%)}
+[dir="rtl"] .cert-box{background:radial-gradient(700px 260px at 15% 0%,rgba(140,226,228,.20),transparent 60%),linear-gradient(225deg,#06203f 0%,#0a2f5c 60%,#0e3a6e 100%)}
+[dir="rtl"] main .hp-cta{background:radial-gradient(800px 300px at 50% -20%,rgba(140,226,228,.28),transparent 60%),linear-gradient(225deg,#06203f 0%,#0a2f5c 60%,#0e3a6e 100%)}
 /* Mobile topbar marquee runs left in LTR; in RTL the row starts at the
    right edge, so the loop must run the other way or it opens a gap. */
 [dir="rtl"] .topbar .wrap{animation-name:topbar-marquee-rtl}
@@ -890,7 +890,7 @@ main .hp-card>img{height:360px;padding:16px 12px;object-fit:cover;object-positio
   /* Hero copy is its own solid panel (the effective rule is the 135deg
      opaque gradient, NOT the old translucent overlay): mirror the
      diagonal only. Border-radius is uniform 18px, no change needed. */
-  [dir="rtl"] main:has(>section.studio-hero) .studio-hero .hero-copy{background:linear-gradient(225deg,#00343D 0%,#00424E 55%,#00515E 100%)}
+  [dir="rtl"] main:has(>section.studio-hero) .studio-hero .hero-copy{background:linear-gradient(225deg,#06203f 0%,#0a2f5c 55%,#0e3a6e 100%)}
 }
 /* RP-C14 banner: deliberately NOT mirrored. The photo cannot be flipped
    (the control-panel text would read backwards), and the machine sits at
@@ -906,7 +906,7 @@ main .hp-card>img{height:360px;padding:16px 12px;object-fit:cover;object-positio
   [dir="rtl"] .header-tools>.language-switch{margin-left:0;margin-right:auto}
   /* Mobile hero keeps its AI-purifier photo background; the photo anchor
      mirrors to the left and the diagonal to 225deg. */
-  [dir="rtl"] main:has(>section.studio-hero) .studio-hero{background:linear-gradient(180deg,rgba(0,52,61,.88) 0%,rgba(0,52,61,.60) 45%,rgba(0,52,61,.45) 100%),url(../assets/hero/hero-ai-purifier-mobile.webp) left bottom/cover no-repeat,linear-gradient(225deg,#00343D 0%,#00424E 55%,#00515E 100%)}
+  [dir="rtl"] main:has(>section.studio-hero) .studio-hero{background:linear-gradient(180deg,rgba(0,52,61,.88) 0%,rgba(0,52,61,.60) 45%,rgba(0,52,61,.45) 100%),url(../assets/hero/hero-ai-purifier-mobile.webp) left bottom/cover no-repeat,linear-gradient(225deg,#06203f 0%,#0a2f5c 55%,#0e3a6e 100%)}
 }
 
 /* Pre-existing defect found during the 2026-11-15 Arabic RTL check: every
