@@ -747,21 +747,18 @@ main .hp-card>img{height:360px;padding:16px 12px;object-fit:cover;object-positio
   main:has(>section.studio-hero) .poster-banner-caption{left:0;right:auto;top:0;bottom:0;display:flex;align-items:center;max-width:42%;padding:0 24px 0 48px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0));color:#00343D;font-size:clamp(22px,2vw,30px);font-weight:700}
 }
 
-/* 2026-11-09: mobile-only scrolling topbar (mirrors amyskinoem .topbar pattern:
+/* Scrolling topbar at all widths (mirrors amyskinoem .topbar pattern:
    two identical sets, translateX(-50%), ~30s, pause on hover).
-   Normal flow above the sticky header: scrolls away, never overlaps the nav.
-   Hidden on desktop. */
-.topbar{display:none}
-@media(max-width:699px){
-  .topbar{display:block;background:var(--ink);color:var(--footer-muted);font-size:12px;letter-spacing:.04em;overflow:hidden}
-  .topbar .wrap{display:flex;width:max-content;max-width:none;margin:0;padding:7px 0;align-items:center;animation:topbar-marquee 30s linear infinite}
-  .topbar-set{display:flex;flex-shrink:0;align-items:center;gap:2px 10px;padding-right:10px}
-  .topbar span{white-space:nowrap}
-  .topbar i{font-style:normal;color:var(--action)}
-  .topbar:hover .wrap{animation-play-state:paused}
-}
+   Each set min-width:50vw so desktop wide screens have no blank gap. */
+.topbar{display:block;background:var(--ink);color:var(--footer-muted);font-size:12px;letter-spacing:.04em;overflow:hidden}
+.topbar .wrap{display:flex;width:max-content;max-width:none;margin:0;padding:7px 0;align-items:center;animation:topbar-marquee 30s linear infinite}
+.topbar-set{display:flex;flex-shrink:0;align-items:center;gap:2px 10px;padding-right:10px;min-width:50vw;justify-content:space-around;box-sizing:border-box}
+.topbar span{white-space:nowrap}
+.topbar i{font-style:normal;color:var(--action)}
+.topbar:hover .wrap{animation-play-state:paused}
 @keyframes topbar-marquee{to{transform:translateX(-50%)}}
-@media(max-width:699px) and (prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion:reduce){
+  .topbar-set{min-width:0}
   .topbar .wrap{animation:none;width:auto;max-width:1200px;flex-wrap:wrap;justify-content:center}
   .topbar-set[aria-hidden="true"]{display:none}
   .topbar{overflow:visible}
@@ -839,7 +836,7 @@ main .hp-card>img{height:360px;padding:16px 12px;object-fit:cover;object-positio
 /* ================================================================
    2026-11-09: sticky mobile topbar (user: topbar scrolled away on
    scroll, keep it pinned at the top). Mobile only (<=699px);
-   desktop untouched (topbar hidden, header top:0).
+   desktop topbar in normal flow, header top:0.
    Topbar fixed height 30px so the sticky header can sit exactly
    beneath it at top:30px. Marquee animation untouched.
    Reduced-motion: topbar back to normal flow (height auto) so
