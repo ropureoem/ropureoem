@@ -956,3 +956,8 @@ main .hp-card>img{height:360px;padding:16px 12px;object-fit:cover;object-positio
    12 language editions and all pages update together. */
 .topbar,.site-header,.site-footer,.bottom-nav,.help{background-color:#06203f}
 @media(max-width:1099px){.nav-menu nav{background-color:#06203f}}
+
+/* 2026-12-26: Need help navy system, no black/gold */
+.help{background:linear-gradient(135deg,#0e3a6e,#06203f);color:#fff;border:1px solid rgba(140,226,228,.55);border-radius:999px;box-shadow:0 8px 24px rgba(6,32,63,.35)}
+.help:hover{background:linear-gradient(135deg,#164a86,#0a2f5c)}
+.help-panel{border-color:rgba(140,226,228,.4);box-shadow:0 12px 32px rgba(6,32,63,.25)}
